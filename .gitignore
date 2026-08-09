@@ -1,3 +1,5 @@
 .sublime
 .playwright-cli
 *.zip
+scripts/*.local.user.js
+.DS_Store

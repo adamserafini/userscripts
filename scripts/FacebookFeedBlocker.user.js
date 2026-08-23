@@ -3,6 +3,10 @@
 // @description  Hides the Facebook feed to prevent distraction
 // @match        https://www.facebook.com/*
 // @match        https://m.facebook.com/*
+// @match        https://facebook.com/*
+// @exclude      https://www.facebook.com/messages/*
+// @exclude      https://m.facebook.com/messages/*
+// @exclude      https://facebook.com/messages/*
 // @grant        GM.addStyle
 // ==/UserScript==
 
@@ -18,9 +22,9 @@ GM.addStyle(`
     display: none !important;
 }
 
-/* Fallback: hide all feed posts (articles) inside the main layout,
-   while preserving the "Create a post" box which is not an article. */
-[role="main"] [role="article"] {
+/* Fallback: hide feed posts (articles) inside the main layout,
+   while preserving the "Create a post" box and chat/messenger messages. */
+[role="main"] [role="article"]:not([role="log"] [role="article"]):not([role="dialog"] [role="article"]) {
     display: none !important;
 }
 
